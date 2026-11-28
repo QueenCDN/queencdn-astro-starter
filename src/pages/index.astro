@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout>
+  <section class="container-site py-24">
+    <h1 class="text-5xl font-semibold">{site.name}</h1>
+    <p class="mt-4 max-w-xl text-muted">{site.description}</p>
+  </section>
+</BaseLayout>

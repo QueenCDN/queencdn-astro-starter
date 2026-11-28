@@ -1,0 +1,37 @@
+---
+/**
+ * Example page: unique title/description, breadcrumbs schema and a Netlify form.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NetlifyForm from '../components/forms/NetlifyForm.astro';
+import { breadcrumbSchema } from '../lib/schema';
+
+const schema = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Contacts', path: '/contacts' },
+  ]),
+];
+---
+
+<BaseLayout title="Contacts" description="Contact us by phone, email or the form. Address, working hours and directions." schema={schema}>
+  <section class="container-site py-16">
+    <h1 class="text-4xl font-semibold">Contacts</h1>
+
+    <NetlifyForm name="contact" class="mt-8 grid max-w-md gap-4">
+      <label class="grid gap-1">
+        Name
+        <input name="name" required autocomplete="name" class="border border-fg/20 px-3 py-2" />
+      </label>
+      <label class="grid gap-1">
+        Email
+        <input name="email" type="email" required autocomplete="email" class="border border-fg/20 px-3 py-2" />
+      </label>
+      <label class="grid gap-1">
+        Message
+        <textarea name="message" rows="4" class="border border-fg/20 px-3 py-2"></textarea>
+      </label>
+      <button type="submit" class="bg-fg px-5 py-3 text-bg">Send</button>
+    </NetlifyForm>
+  </section>
+</BaseLayout>

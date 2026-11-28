@@ -1,0 +1,26 @@
+---
+/**
+ * Minimal unstyled header. Restyle it for each project according to docs/design.md.
+ */
+import { site } from '../../config/site';
+import { navigation } from '../../config/navigation';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="border-b border-fg/10">
+  <nav class="container-site flex items-center justify-between py-4" aria-label="Main">
+    <a href="/" class="font-heading text-lg font-semibold">{site.name}</a>
+    <ul class="flex gap-6">
+      {
+        navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined} class="hover:text-accent aria-[current=page]:text-accent">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

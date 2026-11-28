@@ -1,0 +1,28 @@
+---
+/**
+ * Wrapper for Netlify Forms.
+ * Netlify detects the form at build time by data-netlify="true".
+ * Every form needs a unique `name`. After submit the user goes to /thanks.
+ *
+ * Usage:
+ * <NetlifyForm name="booking">
+ *   <label>Name <input name="name" required /></label>
+ *   <button type="submit">Send</button>
+ * </NetlifyForm>
+ */
+export interface Props {
+  name: string;
+  action?: string;
+  class?: string;
+}
+
+const { name, action = '/thanks', class: className } = Astro.props;
+---
+
+<form name={name} method="POST" action={action} data-netlify="true" netlify-honeypot="bot-field" class={className}>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="hidden" aria-hidden="true">
+    <label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <slot />
+</form>

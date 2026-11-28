@@ -1,0 +1,20 @@
+---
+/**
+ * Minimal unstyled footer. Restyle it for each project according to docs/design.md.
+ */
+import { site } from '../../config/site';
+
+const year = new Date().getFullYear();
+const b = site.business;
+---
+
+<footer class="border-t border-fg/10">
+  <div class="container-site flex flex-col gap-2 py-8 text-sm md:flex-row md:justify-between">
+    <p>© {year} {site.name}</p>
+    <address class="not-italic">
+      {b.address.street}, {b.address.city} ·
+      <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a> ·
+      <a href={`mailto:${b.email}`}>{b.email}</a>
+    </address>
+  </div>
+</footer>
